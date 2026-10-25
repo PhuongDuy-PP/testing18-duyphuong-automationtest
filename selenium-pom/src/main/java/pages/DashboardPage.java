@@ -3,6 +3,7 @@ package pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class DashboardPage extends BasePage{
@@ -13,12 +14,30 @@ public class DashboardPage extends BasePage{
 //    //a => tim tat ca cac the a co trong page
 //    . => chinh the <a> dang xet
 //    .//span => tim tat ca cac the span trong a
+    private static final By ADMIN_HERDER = By.xpath("//h6[text()='Admin']");
     public DashboardPage(WebDriver driver, WebDriverWait wait) {
         super(driver, wait);
     }
 
-    public boolean isElementPresnt() {
+    public boolean isElementPresnt() throws InterruptedException {
+        boolean checkLocators = true;
         WebElement menuAdmin = driver.findElement(MENU_ADMIN);
-        return menuAdmin.isDisplayed();
+        if (!menuAdmin.isDisplayed()) {
+            checkLocators = false;
+            System.out.println("Khong tim thay locator menuAdmin");
+            return checkLocators;
+        }
+
+        menuAdmin.click();
+        WebElement adminHeader = wait.until(ExpectedConditions.visibilityOfElementLocated(ADMIN_HERDER));
+        if (!adminHeader.isDisplayed()) {
+            checkLocators = false;
+            System.out.println("Khong tim thay locator adminHeader");
+        }
+
+//
+//        return checkLocators;
+        Thread.sleep(2000);
+        return checkLocators;
     }
 }
