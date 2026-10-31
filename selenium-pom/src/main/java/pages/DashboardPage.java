@@ -15,6 +15,10 @@ public class DashboardPage extends BasePage{
 //    . => chinh the <a> dang xet
 //    .//span => tim tat ca cac the span trong a
     private static final By ADMIN_HERDER = By.xpath("//h6[text()='Admin']");
+    private static final By USER_DROPDOWN = By.xpath("//span[contains(@class,'oxd-userdropdown-tab')]");
+    private static final By LOGOUT_BTN = By.xpath("//a[@href='/web/index.php/auth/logout']");
+
+
     public DashboardPage(WebDriver driver, WebDriverWait wait) {
         super(driver, wait);
     }
@@ -39,5 +43,12 @@ public class DashboardPage extends BasePage{
 //        return checkLocators;
         Thread.sleep(2000);
         return checkLocators;
+    }
+
+    public void logout() {
+        WebElement userDropdown = wait.until(ExpectedConditions.visibilityOfElementLocated(USER_DROPDOWN));
+        userDropdown.click();
+        WebElement logoutBtn = wait.until(ExpectedConditions.elementToBeClickable(LOGOUT_BTN));
+        logoutBtn.click();
     }
 }
