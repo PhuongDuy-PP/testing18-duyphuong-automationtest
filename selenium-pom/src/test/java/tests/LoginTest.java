@@ -18,7 +18,7 @@ import java.io.InputStreamReader;
 
 @Epic("Authentication")
 @Feature("Login")
-public class LoginTest extends BaseTest{
+public class LoginTest extends ParallelBaseTest{
     record LoginData(String username, String password, boolean success) {}
 
 //    @DataProvider: Testng lay thong tin data roi chay test cho data do
@@ -46,12 +46,12 @@ public class LoginTest extends BaseTest{
 
     @Test(dataProvider = "loginData")
     public void testLoginData(LoginData data) throws InterruptedException {
-        LoginPage loginPage = new LoginPage(driver, wait);
+        LoginPage loginPage = new LoginPage(getDriver(), getWait());
         loginPage.open();
         loginPage.login(data.username(), data.password());
 
         Thread.sleep(2000);
-        Assert.assertEquals(driver.getCurrentUrl().contains("dashboard"), data.success());
+        Assert.assertEquals(getDriver().getCurrentUrl().contains("dashboard"), data.success());
     }
 
 
@@ -60,12 +60,12 @@ public class LoginTest extends BaseTest{
     @Test(description = "Test login success")
     public void testLoginSuccess() throws InterruptedException {
 //        tao doi tuong LoginPage
-        LoginPage loginPage = new LoginPage(driver, wait);
+        LoginPage loginPage = new LoginPage(getDriver(), getWait());
         loginPage.open();
         loginPage.login(ConfigReader.get("username"), ConfigReader.get("password"));
 
 //        so sanh expected voi actual
-        String currentUrl = driver.getCurrentUrl();
+        String currentUrl = getDriver().getCurrentUrl();
         System.out.println(currentUrl);
         Assert.assertTrue(currentUrl.contains("dashboard"));
     }
