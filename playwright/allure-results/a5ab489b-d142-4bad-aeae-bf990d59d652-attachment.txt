@@ -1,0 +1,12 @@
+[ 'data-aos', 'href', 'class' ]
+aos-init
+Tên thành phố: Toàn bộ nhà, href: /rooms/ho-chi-minh
+[ 'data-aos', 'href', 'class' ]
+aos-init
+Tên thành phố: Chỗ ở độc đáo, href: /rooms/nha-trang
+[ 'data-aos', 'href', 'class' ]
+aos-init
+Tên thành phố: Trang trại và thiên nhiên, href: /rooms/da-lat
+[ 'data-aos', 'href', 'class' ]
+aos-init
+Tên thành phố: Cho phép mang theo thú cưng, href: /rooms/da-nang

@@ -1,0 +1,60 @@
+# mục đích của CI: mỗi khi có code mới được push lên repo, CI sẽ tự động chạy (build + chạy test script) để kiểm tra code mới có bị lỗi hay không. Nếu code mới bị lỗi, CI sẽ thông báo cho tester biết để tester fix lỗi trước khi merge code mới vào main branch.
+# xuất báo cáo allure report, gửi kết quả qua mail/slack/team.
+
+#tên workflow
+name: Playwright Testing
+
+#khai báo các sự kiện kích hoạt workflow, ví dụ: push, pull request,...
+on:
+  #tự động chạy khi có code mới được push lên repo
+  push:
+    branches: [main]
+  #tự động chạy khi có pull request được tạo ra từ branch khác vào main branch
+  pull_request:
+    branches: [main]
+
+  workflow_dispatch: #cho phép chạy workflow thủ công từ giao diện Github Actions
+
+#khai báo danh sách các công việc thực hiện trong workflow
+jobs:
+  #tên công việc
+  testing:
+    #khai báo môi trường chạy test, sử dụng máy ảo linux do github cung cấp
+    runs-on: ubuntu-latest
+
+    #khai báo các bước thực hiện trong công việc
+    steps:
+      #bước 1: clone source code từ repo về máy ảo
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      #bước 2: cài đặt Node.js
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        #cấu hình phiên bản Node.js sử dụng trong workflow
+        with:
+          node-version: 24
+
+      #bước 3: cài đặt các package cần thiết
+      - name: Install dependencies
+        run: npm install
+
+      #bước 4: cài đặt trình duyệt của playwright
+      - name: Install Playwright Browsers
+        run: npx playwright install
+
+        #bước 5: chạy test script
+      - name: Run Playwright Tests
+        run: npm run test
+
+          #bước 6: xuất báo cáo allure report
+      - name: Generate Allure Report
+        run: npm run allure:generate
+
+          #bước 7: lưu trữ báo cáo allure report dưới dạng artifact để có thể tải về sau khi workflow chạy xong
+      - name: Upload Allure Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-report
+          path: allure-report/
+          retention-days: 5 #lưu trữ artifact trong 5 ngày, sau đó tự động xóa
