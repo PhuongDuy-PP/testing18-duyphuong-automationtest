@@ -1,0 +1,21 @@
+{
+  "name": "playwright",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "demo": "npx playwright test example --project=chromium --headed",
+    "home:chromium": "npx playwright test home --headed --project=chromium",
+    "home:menu": "npx playwright test home --headed --project=chromium -g 'Kiểm tra xuất hiện các menu trên page Home'",
+    "login:chromium": "npx playwright test login --headed --project=chromium",
+    "register:chromium": "npx playwright test register --headed --project=chromium"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.6"
+  }
+}
