@@ -84,7 +84,24 @@ public class BaseTest {
 
             options.setCapability("bstack:options", bstackOptions);
             server = BROWSERSTACK_SERVER;
-        } else { // run localhost
+        } else if (config("run.on").equalsIgnoreCase("lambdatest")) {
+            final String LAMBDATEST_HUB = "mobile-hub.lambdatest.com/wd/hub";
+            Map<String, Object> ltOptions = new HashMap<>();
+
+            ltOptions.put("deviceName", config("lambdatest.device"));
+            ltOptions.put("platformVersion", config("lambdatest.os.version"));
+            ltOptions.put("app", config("lambdatest.app"));
+            ltOptions.put("project", "Appium Testing 18"); //lay ten project tren lambdatest
+            ltOptions.put("build", "Appium test"); // gia lap
+            ltOptions.put("name", "Test SauceLab"); // ten test case
+            ltOptions.put("w3c", true); // chuan appium (bat buoc)
+
+            options.setCapability("lt:options", options);
+//            https://<username>:<key>@<url-hub>
+            server = "https://" + config("lambdatest.username") + ":" + config("lambdatest.access.key")
+                                + "@" + LAMBDATEST_HUB;
+        }
+        else { // run localhost
             options.setDeviceName("emulator")
                     .setApp(APP_PATH);
             server = APPIUM_SERVER;
